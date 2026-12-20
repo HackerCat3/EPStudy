@@ -33,7 +33,7 @@ Welcome to the EPStudy documentation index. EPStudy is the primary student study
 - [../extension/website-bridge.js](../extension/website-bridge.js): Web-to-extension communication relay
 
 ### Agent Customizations
-- [../.agents/skills/](../.agents/skills/): Antigravity workspace skills (`audit-codebase`)
+- [../.agents/skills/](../.agents/skills/): Auto-discovered Antigravity workspace skills (`audit-codebase`, `preview-app`, `extension-sync`)
 
 ## When to Read Each Doc
 

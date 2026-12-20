@@ -38,7 +38,7 @@ The web application is the primary product. The browser extension is an optional
 
 ### Agent Customizations & Documentation
 - [AGENTS.md](AGENTS.md): Google Antigravity and AI agent rules, architecture boundaries, and verification recipes
-- [.agents/skills/](.agents/skills/): Antigravity workspace skills (`audit-codebase`)
+- [.agents/skills/](.agents/skills/): Auto-discovered Antigravity workspace skills (`audit-codebase`, `preview-app`, `extension-sync`)
 - [docs/README.md](docs/README.md): Documentation entry point and reading guide
 
 ## Documentation

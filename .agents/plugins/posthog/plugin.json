@@ -1,0 +1,5 @@
+{
+  "name": "posthog",
+  "displayName": "PostHog",
+  "description": "Connects Antigravity to PostHog analytics, events, insights, and feature flags for the EPStudy project."
+}

@@ -48,7 +48,7 @@ Follow the progressive disclosure model:
 - [docs/architecture.md](docs/architecture.md): Deep-dive into modules, data flow, namespaces, and boundaries.
 - [docs/extension.md](docs/extension.md): Extension architecture, message protocols, and source scraper contracts.
 - [docs/operations.md](docs/operations.md): Local development, static serving, deployment checks, and verification recipes.
-- [.agents/skills/](.agents/skills/): Antigravity workspace skills (`audit-codebase`).
+- [.agents/skills/](.agents/skills/): Auto-discovered Antigravity workspace skills (`audit-codebase`, `preview-app`, `extension-sync`).
 
 ## Module Namespaces & Export Contracts
 
@@ -117,10 +117,13 @@ python -m http.server 8000
 ```
 Then verify the app in your browser at `http://localhost:8000/`.
 
-## Workspace Skills in Antigravity
+## Workspace Rules & Skills in Antigravity
 
-This repository includes specialized Antigravity workspace skills in `.agents/skills/`:
-- **`audit-codebase`**: Runs syntax validation, duplicate-code checks, and markdown link verification.
+- **Workspace Rule**: This root `AGENTS.md` file is natively auto-discovered by Antigravity as an always-on directory rule (no YAML frontmatter required; keep under the 24 KB per-file limit).
+- **Workspace Skills**: Skills in `.agents/skills/*/SKILL.md` are auto-discovered by Antigravity on demand (no `.agents/skills.json` manifest is needed):
+  - **`audit-codebase`**: Runs syntax validation, duplicate-code checks, and markdown link verification.
+  - **`preview-app`**: Serves EPStudy locally and verifies runtime behavior and deployment readiness.
+  - **`extension-sync`**: Guides editing and validating the Manifest V3 companion extension and sync protocol.
 
 ## Documentation Index
 
