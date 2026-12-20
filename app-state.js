@@ -82,6 +82,13 @@
       focusModePeriod: null,
       membeanSessionsCompleted: 0,
       membeanSessionsLastUpdated: null,
+      membeanScreenshotConfirmation: {
+        weekKey: null,
+        completedSessions: null,
+        requiredSessions: null,
+        screenshotDate: null,
+        confirmedAt: null
+      },
       smartUsedCount: 0,
       proAccessUnlocked: false,
       megaAccessUnlocked: false,
@@ -94,11 +101,55 @@
     };
   }
 
+  function resolveInitialAnalyticsTab(st) {
+    try {
+      const rawPage = new URLSearchParams(window.location.search).get("page") || (st && st.currentPage) || "tasks";
+      const normalizedPage = rawPage === "cosmetics" ? "other" : rawPage;
+      return normalizedPage === "dashboard"
+        ? "tasks"
+        : (normalizedPage === "other" && st && st.otherTabEnabled === false ? "tasks" : normalizedPage);
+    } catch (_) {
+      return "tasks";
+    }
+  }
+
+  function syncAnalyticsContext(st) {
+    if (!window.EPAnalytics || typeof window.EPAnalytics.syncContext !== "function") return;
+    const current = st || {};
+    const schoolDivision = current.schoolDivision === "ms"
+      ? "middle_school"
+      : (current.schoolDivision === "us" ? "upper_school" : "unset");
+    const tokenInput = typeof document !== "undefined" ? document.getElementById("canvasToken") : null;
+    const hasCanvasToken = Boolean(tokenInput && typeof tokenInput.value === "string" && tokenInput.value.trim());
+    const hasCanvasHistory = Boolean(
+      Number(current.canvasImports) > 0 ||
+      current.extensionSync?.sources?.canvas?.syncedAt ||
+      (Array.isArray(current.tasks) && current.tasks.some(t => t && t.source === "canvas"))
+    );
+    window.EPAnalytics.syncContext({
+      schoolDivision,
+      showOtherTab: current.otherTabEnabled !== false,
+      canvasConnected: hasCanvasToken || hasCanvasHistory,
+      activeSkin: current.selectedSkin || "default",
+      unlockedSkinsCount: Array.isArray(current.unlockedSkins) ? current.unlockedSkins.length : 0,
+      achievementsUnlockedCount: Array.isArray(current.unlockedAchievements) ? current.unlockedAchievements.length : 0,
+      totalTasksCount: Array.isArray(current.tasks) ? current.tasks.length : 0
+    });
+  }
+
+  function finalizeHydratedState(hydrated) {
+    if (window.EPAnalytics) {
+      syncAnalyticsContext(hydrated);
+      window.EPAnalytics.trackAppOpened(resolveInitialAnalyticsTab(hydrated));
+    }
+    return hydrated;
+  }
+
   function loadState() {
     const base = defaultState();
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") return base;
+      if (!parsed || typeof parsed !== "object") return finalizeHydratedState(base);
 
       const merged = { ...base, ...parsed };
       merged.tasks = Array.isArray(merged.tasks) ? merged.tasks : [];
@@ -147,6 +198,16 @@
       });
       merged.membeanSessionsCompleted = Math.max(0, Math.min(7, Number(merged.membeanSessionsCompleted) || 0));
       merged.membeanSessionsLastUpdated = typeof merged.membeanSessionsLastUpdated === "string" ? merged.membeanSessionsLastUpdated : null;
+      const screenshotConfirmation = merged.membeanScreenshotConfirmation;
+      merged.membeanScreenshotConfirmation = screenshotConfirmation && typeof screenshotConfirmation === "object"
+        ? {
+            weekKey: typeof screenshotConfirmation.weekKey === "string" ? screenshotConfirmation.weekKey : null,
+            completedSessions: Number.isFinite(Number(screenshotConfirmation.completedSessions)) ? Math.max(0, Math.min(7, Number(screenshotConfirmation.completedSessions))) : null,
+            requiredSessions: Number.isFinite(Number(screenshotConfirmation.requiredSessions)) ? Math.max(1, Math.min(7, Number(screenshotConfirmation.requiredSessions))) : null,
+            screenshotDate: typeof screenshotConfirmation.screenshotDate === "string" ? screenshotConfirmation.screenshotDate : null,
+            confirmedAt: typeof screenshotConfirmation.confirmedAt === "string" ? screenshotConfirmation.confirmedAt : null
+          }
+        : { ...base.membeanScreenshotConfirmation };
 
       merged.courses = merged.courses.map((c, i) => ({
         id: c?.id ? String(c.id) : `course-${i}-${Math.random().toString(16).slice(2, 6)}`,
@@ -195,9 +256,9 @@
       if (!merged.schoolDivision && absoluteSave.schoolDivision) merged.schoolDivision = absoluteSave.schoolDivision;
       if (absoluteSave.tasks && absoluteSave.tasks.length > 0 && (!merged.tasks || merged.tasks.length === 0)) merged.tasks = absoluteSave.tasks;
       if (absoluteSave.courses && absoluteSave.courses.length > 0 && (!merged.courses || merged.courses.length === 0)) merged.courses = absoluteSave.courses;
-      return merged;
-    } catch (e) { console.error("SILENT CRASH:", e); return base; }
+      return finalizeHydratedState(merged);
+    } catch (e) { console.error("SILENT CRASH:", e); return finalizeHydratedState(base); }
   }
 
-  window.EPSTUDY_APP_STATE = { defaultState, loadState };
+  window.EPSTUDY_APP_STATE = { defaultState, loadState, syncAnalyticsContext };
 })();

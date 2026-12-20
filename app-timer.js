@@ -69,6 +69,10 @@
 
   function setTimerFromMinutes(minutes, silent = false) {
     const st = getState();
+    if (!silent && !window.timerInterval && window.__EPSTUDY_TIMER_ACTIVE__) {
+      window.__EPSTUDY_TIMER_ACTIVE__ = false;
+      window.EPAnalytics && window.EPAnalytics.abandonFocusSession();
+    }
     const value = Math.max(1, Number(minutes) || 25);
     st.timerMinutes = value;
     window.timerDurationSeconds = value * 60;
@@ -83,6 +87,10 @@
   function resetFocusTimer() {
     clearInterval(window.timerInterval);
     window.timerInterval = null;
+    if (window.__EPSTUDY_TIMER_ACTIVE__) {
+      window.__EPSTUDY_TIMER_ACTIVE__ = false;
+      window.EPAnalytics && window.EPAnalytics.abandonFocusSession();
+    }
     clearTimerTask();
     setTimerFromMinutes(getState().timerMinutes, true);
     const hint = document.getElementById("timerHint");
@@ -99,6 +107,15 @@
       return;
     }
     if (window.timerRemainingSeconds <= 0) window.timerRemainingSeconds = window.timerDurationSeconds;
+    if (!window.__EPSTUDY_TIMER_ACTIVE__) {
+      window.__EPSTUDY_TIMER_ACTIVE__ = true;
+      const plannedMinutes = Math.max(1, Math.round(window.timerDurationSeconds / 60));
+      window.EPAnalytics && window.EPAnalytics.startFocusSession({
+        mode: [10, 25, 45, 60].includes(plannedMinutes) ? "focus" : "custom",
+        plannedMinutes,
+        linkedToTask: Boolean(getState().selectedTaskId)
+      });
+    }
     window.timerInterval = window.setInterval(() => {
       window.timerRemainingSeconds -= 1;
       updateTimerUi();
@@ -117,6 +134,8 @@
   function completeSession(overrideMinutes = null) {
     clearInterval(window.timerInterval);
     window.timerInterval = null;
+    window.__EPSTUDY_TIMER_ACTIVE__ = false;
+    window.EPAnalytics && window.EPAnalytics.completeFocusSession();
     const st = getState();
     st.sessionsCompleted = Number(st.sessionsCompleted || 0) + 1;
     st.focusMinutes = Number(st.focusMinutes || 0) + (overrideMinutes === null ? Math.max(1, Math.round(window.timerDurationSeconds / 60)) : Math.max(1, Number(overrideMinutes)));
@@ -125,7 +144,17 @@
     if (task) {
       task.remainingMinutes = Math.max(0, getTaskRemainingMinutes(task) - Math.round(window.timerDurationSeconds / 60));
       finished = task.remainingMinutes === 0;
-      if (finished) task.completed = true;
+      if (finished) {
+        task.completed = true;
+        if (window.EPAnalytics) {
+          const createdMs = task.createdAt ? new Date(task.createdAt).getTime() : (/^\d{13}-/.test(String(task.id || "")) ? Number(String(task.id).split("-")[0]) : NaN);
+          window.EPAnalytics.track("task_completed", {
+            source: String(task.source || "").toLowerCase() === "canvas" ? "canvas_sync" : "manual",
+            was_overdue: Boolean(task.dueDate && Date.now() > new Date(task.dueDate).getTime()),
+            age_bucket: window.EPAnalytics.bucketAgeHours(Number.isFinite(createdMs) ? Date.now() - createdMs : -1)
+          });
+        }
+      }
     }
     clearTimerTask();
     notifyTimerFinished(task, finished);

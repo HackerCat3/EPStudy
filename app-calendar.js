@@ -121,6 +121,10 @@
       if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
       if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; }
     }
+    window.EPAnalytics && window.EPAnalytics.track("schedule_feature_used", {
+      feature: "full_calendar",
+      interaction: "date_changed"
+    });
     saveState(); renderAll();
   }
 
@@ -129,6 +133,10 @@
     state.calendarYear = now.getFullYear();
     state.calendarMonth = now.getMonth();
     state.calendarDay = now.getDate();
+    window.EPAnalytics && window.EPAnalytics.track("schedule_feature_used", {
+      feature: state.currentPage === "schedule" ? "daily_schedule" : "full_calendar",
+      interaction: "date_changed"
+    });
     saveState(); renderAll();
   }
 

@@ -192,10 +192,19 @@
   function getMembeanProgress() {
     const membeanTasks = state.tasks.filter(task => task.source === "membean");
     const taskWithProgress = membeanTasks.find(task => task.progress && Number.isFinite(Number(task.progress.completedSessions)));
-    const requiredSessions = Math.max(1, Math.min(7, Number(state.membeanWeeklyDays) || Number(taskWithProgress?.progress?.requiredSessions) || 3));
-    const completedSessions = Math.max(0, Math.min(requiredSessions, state.membeanSessionsCompleted || Number(taskWithProgress?.progress?.completedSessions) || 0));
+    const requiredSessions = Math.max(1, Math.min(7, Number(state.membeanScreenshotConfirmation?.requiredSessions) || Number(state.membeanWeeklyDays) || Number(taskWithProgress?.progress?.requiredSessions) || 3));
+    const completedSessions = Math.max(0, Math.min(requiredSessions, Number(state.membeanScreenshotConfirmation?.completedSessions) || Number(state.membeanSessionsCompleted) || Number(taskWithProgress?.progress?.completedSessions) || 0));
+    const screenshotConfirmed = Boolean(state.membeanScreenshotConfirmation?.weekKey && state.membeanScreenshotConfirmation.weekKey === localWeekKey(new Date()));
     const activeTask = membeanTasks.find(task => !task.completed) || taskWithProgress || null;
-    return { completedSessions, requiredSessions, minutesPerSession: 10, activeTask };
+    return { completedSessions, requiredSessions, minutesPerSession: 10, activeTask, screenshotConfirmed };
+  }
+
+  function localWeekKey(date) {
+    const value = new Date(date);
+    value.setHours(0, 0, 0, 0);
+    const day = value.getDay() || 7;
+    value.setDate(value.getDate() - day + 1);
+    return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
   }
 
   function renderMembeanCard() {
@@ -220,7 +229,7 @@
     if (info.completedSessions >= info.requiredSessions) {
       primary.textContent = `✓ ${info.completedSessions}/${info.requiredSessions} Membean sessions complete!`;
       primary.style.color = "#10b981";
-      detail.textContent = "All sessions completed for this week. Great job!";
+      detail.textContent = info.screenshotConfirmed ? `Confirmed from screenshot${state.membeanScreenshotConfirmation?.screenshotDate ? ` dated ${state.membeanScreenshotConfirmation.screenshotDate}` : ""}.` : "All sessions completed for this week. Great job!";
     } else {
       primary.textContent = `${info.completedSessions}/${info.requiredSessions} Membean sessions complete`;
       primary.style.color = "var(--text-dark)";

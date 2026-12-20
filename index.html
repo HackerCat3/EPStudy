@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="EPStudy">
 <meta property="og:description" content="A fun time management tool that loads your assignments and recommends tasks. Study smarter, master faster.">
@@ -19,11 +21,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9YV2XSFT24"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-9YV2XSFT24');
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Hh Wh Vh Gh Zh Xh init Ad Rd $d Td Ld Oc Ed Dd kd Hd Ud Wd Vd Gd Jd capture getExtension Pd Rr Md Id calculateEventProperties Zd Kd register register_once register_for_session unregister unregister_for_session iv xd Xd getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync nv identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset sv shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty tv qd createPersonProfile setInternalOrTestUser ev rd nd opt_in_capturing opt_out_capturing sd has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Nd debug Fc Ds getPageViewId captureTraceFeedback captureTraceMetric bd".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_paFsT3JSuzXiEDySJfrzkBsbcwzz3Z4eiJQXuegDXV9y', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30',
+        person_profiles: 'identified_only',
+        persistence: 'localStorage',
+        autocapture: false,
+        capture_pageview: true,
+        capture_pageleave: true,
+        disable_session_recording: false,
+        session_recording: {
+            maskAllInputs: true,
+            maskTextSelector: '.ph-no-capture, [data-sensitive]'
+        },
+        sanitize_properties: function (properties) {
+            if (properties && typeof properties.$current_url === 'string') {
+                properties.$current_url = properties.$current_url.split('?')[0];
+            }
+            return properties;
+        }
+    });
 </script>
 <style>
   :root {
@@ -1032,8 +1058,8 @@
             <button class="timer-preset" type="button" data-timer-preset="60">60m</button>
           </div>
           <div class="timer-context">
-            <div id="timerFocusTask" class="timer-focus-task">No task selected yet.</div>
-            <select id="timerTaskSelect" class="field" aria-label="Load task into focus timer"></select>
+            <div id="timerFocusTask" class="timer-focus-task ph-no-capture">No task selected yet.</div>
+            <select id="timerTaskSelect" class="field ph-no-capture" aria-label="Load task into focus timer"></select>
             <label class="timer-mode-toggle"><input id="ambientFocusToggle" type="checkbox" /> Immersive focus mode</label>
           </div>
           <div class="timer-stats">
@@ -1055,7 +1081,7 @@
     <article class="panel dashboard-section" data-dashboard-section="smart">
       <h2>Smart Study</h2>
       <p id="smartMessageDashboard" class="helper-text" style="font-size: 0.85rem;">Finding your next study chunk...</p>
-      <div id="smartTaskMetaDashboard" class="smart-list"></div>
+      <div id="smartTaskMetaDashboard" class="smart-list ph-no-capture"></div>
       <button id="useSmartTaskDashboardBtn" class="button primary" type="button">Load Next Chunk</button>
     </article>
   </section>
@@ -1076,7 +1102,7 @@
           <button id="openCalendarWindowBtn" class="button primary" type="button" onclick="navigate('calendar')">Open Full Calendar</button>
         </div>
       </div>
-      <div id="calendarGrid" class="calendar-grid full-size"></div>
+      <div id="calendarGrid" class="calendar-grid full-size ph-no-capture"></div>
     </article>
   </section>
 
@@ -1093,9 +1119,9 @@
       <section class="settings-grid">
         <article class="panel col-6">
           <h2>Canvas</h2>
-          <div class="canvas-form">
-            <input id="canvasDomain" class="field" type="text" placeholder="school.instructure.com" value="eastsideprep.instructure.com" />
-            <input id="canvasToken" class="password-field" type="password" placeholder="Canvas API token" />
+          <div class="canvas-form ph-no-capture">
+            <input id="canvasDomain" class="field ph-no-capture" type="text" placeholder="school.instructure.com" value="eastsideprep.instructure.com" />
+            <input id="canvasToken" class="password-field ph-no-capture" type="password" placeholder="Canvas API token" />
             <div class="row" style="align-items: center; margin-top: 4px;">
               <input type="checkbox" id="canvasUseProxy" checked />
               <label for="canvasUseProxy" class="mini-text">Use the secure sync helper if direct sync is blocked</label>
@@ -1105,13 +1131,13 @@
               <button id="canvasTokenGuideBtn" class="button help-link-btn" type="button">How to find token</button>
             </div>
           </div>
-          <p id="canvasMessage" class="alert">Import assignments and calendar events from Canvas here.</p>
+          <p id="canvasMessage" class="alert ph-no-capture">Import assignments and calendar events from Canvas here.</p>
         </article>
         <!-- TeamSnap support removed -->
-        <article class="panel col-12">
+        <article class="panel col-12 ph-no-capture">
           <h2>Courses</h2>
           <p class="helper-text" style="margin-bottom: 1rem;">Keep course names and colors tidy here so tasks stay easy to scan.</p>
-          <div id="courseList" class="stack"></div>
+          <div id="courseList" class="stack ph-no-capture"></div>
         </article>
       </section>
       
@@ -1137,7 +1163,7 @@
             <div class="progress-track" style="margin-top: 1rem; margin-bottom: 0;">
               <div id="scheduleProgress" class="progress-fill"></div>
             </div>
-            <div id="scheduleTimeline" class="schedule-timeline"></div>
+            <div id="scheduleTimeline" class="schedule-timeline ph-no-capture"></div>
             <section class="eps-day-section" style="margin-top:1rem;">
               <div class="eps-lunch-card">
                 <div class="eps-lunch-header">
@@ -1266,7 +1292,7 @@
             <div style="margin-top:12px;">
               <label class="mini-text">Upload audio files (playlist)</label>
               <input id="musicUploadInput" type="file" accept="audio/*" multiple style="width:100%; margin-top:6px;" />
-              <div id="musicPlaylist" class="stack" style="margin-top:8px; max-height:180px; overflow:auto;"></div>
+              <div id="musicPlaylist" class="stack ph-no-capture" style="margin-top:8px; max-height:180px; overflow:auto;"></div>
             </div>
           </div>
         </article>
@@ -1378,6 +1404,18 @@
           <select id="membeanWeeklyDays" class="field" style="margin-bottom: 12px;">
             <option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option>
           </select>
+          <label class="field-label" for="membeanScreenshotInput">Confirm from screenshot</label>
+          <input id="membeanScreenshotInput" class="field" type="file" accept="image/png,image/jpeg,image/webp" />
+          <p id="membeanOcrStatus" class="mini-text" aria-live="polite">Upload a Membean progress screenshot to read its date and completion count.</p>
+          <div id="membeanOcrReview" hidden>
+            <label class="field-label" for="membeanScreenshotDate">Screenshot date</label>
+            <input id="membeanScreenshotDate" class="date-field" type="date" />
+            <label class="field-label" for="membeanScreenshotCompleted" style="margin-top: 8px;">Completed days</label>
+            <input id="membeanScreenshotCompleted" class="number-field" type="number" min="0" max="7" />
+            <label class="field-label" for="membeanScreenshotRequired" style="margin-top: 8px;">Required days</label>
+            <input id="membeanScreenshotRequired" class="number-field" type="number" min="1" max="7" />
+            <button id="confirmMembeanScreenshotBtn" class="button primary" type="button" style="margin-top: 10px;">Confirm screenshot</button>
+          </div>
           <label style="display: flex; gap: 8px; margin-bottom: 8px; align-items: center; color: var(--text-dark);"><input type="checkbox" id="notifQuizzes" checked /> Quiz reminders</label>
           <label style="display: flex; gap: 8px; margin-bottom: 8px; align-items: center; color: var(--text-dark);"><input type="checkbox" id="notifAssignments" checked /> New assignments</label>
           <label style="display: flex; gap: 8px; align-items: center; color: var(--text-dark);"><input type="checkbox" id="notifOverdue" checked /> Overdue warnings</label>
@@ -1450,7 +1488,7 @@
         <article class="panel col-4">
           <h2>Smart Study</h2>
           <p id="smartMessage" class="helper-text" style="font-size: 0.85rem;">Analyzing your queue...</p>
-          <div id="smartTaskMeta" class="smart-list"></div>
+          <div id="smartTaskMeta" class="smart-list ph-no-capture"></div>
           <button id="useSmartTaskBtn" class="button primary" type="button">Load Next Chunk</button>
         </article>
 
@@ -1461,20 +1499,20 @@
           </div>
           <p id="membeanPrimary" class="helper-text">Turn on Membean reminders in Settings.</p>
           <div class="progress-track"><div id="membeanProgress" class="progress-fill"></div></div>
-          <p id="membeanDetail" class="mini-text" style="margin-top: 0.6rem;">Choose how many days per week you want to train.</p>
+          <p id="membeanDetail" class="mini-text ph-no-capture" style="margin-top: 0.6rem;">Choose how many days per week you want to train.</p>
           <button id="openMembeanSettingsBtn" class="button" type="button" onclick="navigate('settings')">Membean settings</button>
         </article>
 
         <details class="panel col-8 collapsible-panel">
           <summary class="collapsible-summary"><h2>Add New Task</h2><span class="collapse-cta" aria-hidden="true"></span></summary>
-          <form id="taskForm" class="task-form collapsible-body">
+          <form id="taskForm" class="task-form collapsible-body ph-no-capture">
             <div class="field-group span-6">
               <label class="field-label" for="taskTitle">Task</label>
-              <input id="taskTitle" class="field" type="text" placeholder="What do you need to do?" required />
+              <input id="taskTitle" class="field ph-no-capture" type="text" placeholder="What do you need to do?" required />
             </div>
             <div class="field-group span-3">
               <label class="field-label" for="taskCourse">Course</label>
-              <select id="taskCourse" class="field"></select>
+              <select id="taskCourse" class="field ph-no-capture"></select>
             </div>
             <div class="field-group span-3">
               <label class="field-label" for="taskMinutes">Minutes</label>
@@ -1498,7 +1536,7 @@
       <section class="grid">
         <article class="panel col-12">
           <h2>All Tasks</h2>
-          <div id="taskList" class="task-list"></div>
+          <div id="taskList" class="task-list ph-no-capture"></div>
         </article>
       </section>
     </div>
@@ -1517,8 +1555,8 @@
           <p id="timerExpandedHint" class="mini-text">Ready to focus</p>
         </div>
         <div class="timer-settings-column">
-          <div id="timerExpandedFocusTask" class="timer-focus-task">No task selected yet.</div>
-          <select id="timerExpandedTaskSelect" class="field" aria-label="Load task into focus timer"></select>
+          <div id="timerExpandedFocusTask" class="timer-focus-task ph-no-capture">No task selected yet.</div>
+          <select id="timerExpandedTaskSelect" class="field ph-no-capture" aria-label="Load task into focus timer"></select>
           <div class="timer-duration-grid">
             <label class="field-label" style="display: grid; gap: 6px;">
               Session Duration
@@ -1566,7 +1604,7 @@
           <button class="button" type="button" data-calendar-view="week">Week</button>
         </div>
       </div>
-      <div id="calendarGridFull" class="calendar-grid" style="margin-top: 1rem; background: transparent; border: none;"></div>
+      <div id="calendarGridFull" class="calendar-grid ph-no-capture" style="margin-top: 1rem; background: transparent; border: none;"></div>
       <section class="eps-day-section">
         <div id="epsScheduleGrid" class="eps-schedule-grid"></div>
       </section>
@@ -1576,7 +1614,7 @@
       </div>
       <section id="allAssignmentsSection" hidden>
         <h3 style="margin-top: 1rem; color: var(--navy-primary);">All Upcoming Assignments</h3>
-        <div id="allAssignmentsContainer" class="calendar-all-assignments"></div>
+        <div id="allAssignmentsContainer" class="calendar-all-assignments ph-no-capture"></div>
       </section>
     </div>
 
@@ -1585,7 +1623,7 @@
       <h2 class="section-title">Notifications Center</h2>
       <div class="panel">
         <h3>Recent Notifications</h3>
-        <div id="notificationsPanel" class="notifications-panel"></div>
+        <div id="notificationsPanel" class="notifications-panel ph-no-capture"></div>
       </div>
     </div>
 
@@ -1595,7 +1633,7 @@
 <div id="promptModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-card" style="max-width: 400px; padding: 2rem;">
     <h2 id="promptTitle" style="font-size: 1.25rem;">Prompt</h2>
-    <input type="text" id="promptInput" class="field" style="margin-bottom: 1rem;" />
+    <input type="text" id="promptInput" class="field ph-no-capture" style="margin-bottom: 1rem;" />
     <div class="row">
       <button id="promptConfirmBtn" class="button primary" type="button">Confirm</button>
       <button id="promptCancelBtn" class="button" type="button">Cancel</button>
@@ -1743,10 +1781,10 @@
 <div id="canvasSubmitModal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-card">
     <h2>Submit to Canvas</h2>
-    <p id="submitTaskTitle" class="helper-text" style="margin-bottom: 1rem; color: var(--navy-primary); font-weight: bold;"></p>
+    <p id="submitTaskTitle" class="helper-text ph-no-capture" style="margin-bottom: 1rem; color: var(--navy-primary); font-weight: bold;"></p>
     <p class="alert">Note: Currently supports Text Entry submissions. File uploads require backend storage.</p>
     
-    <textarea id="canvasSubmissionText" class="submit-textarea" placeholder="Type your assignment response or URL here..."></textarea>
+    <textarea id="canvasSubmissionText" class="submit-textarea ph-no-capture" placeholder="Type your assignment response or URL here..."></textarea>
     
     <div class="row">
       <button id="confirmSubmitBtn" class="button success" type="button">Push to Canvas</button>
@@ -1755,6 +1793,7 @@
   </div>
 </div>
 
+<script src="app-analytics.js"></script>
 <script src="app-data.js?v=2026-09-01-taskfix"></script>
 <script src="app-state.js?v=2026-09-01-taskfix"></script>
 <script src="app-timer.js?v=2026-09-01-taskfix"></script>
@@ -1943,6 +1982,10 @@
       const confirmed = await doReset();
       if (!confirmed) return;
     } catch (e) { return; }
+
+    window.EPAnalytics && window.EPAnalytics.track('app_reset_confirmed', {
+      reset_scope: 'all'
+    });
 
     try { clearInterval(timerInterval); } catch (e) {}
     try { stopBackgroundMusic(); } catch (e) {}
@@ -3068,6 +3111,9 @@
   }
 
   function openMainGuide(stepIndex = 0) {
+    window.EPAnalytics && window.EPAnalytics.track('guide_opened', {
+      source_tab: state.currentPage || 'unknown'
+    });
     if (typeof stepIndex === 'number') activeGuideIndex = stepIndex;
     setGuideModalMode('guide');
     clearGuideMarkers();
@@ -3229,6 +3275,10 @@
   }
 
   function setTimerFromMinutes(mins, silent = false) {
+    if (!silent && !timerInterval && window.__EPSTUDY_TIMER_ACTIVE__) {
+      window.__EPSTUDY_TIMER_ACTIVE__ = false;
+      window.EPAnalytics && window.EPAnalytics.abandonFocusSession();
+    }
     const m = Math.max(1, Number(mins) || 25);
     state.timerMinutes = m; timerDurationSeconds = m * 60; timerRemainingSeconds = timerDurationSeconds;
     const ti = document.getElementById("timerInput"); if (ti) ti.value = String(m);
@@ -3241,6 +3291,10 @@
   function resetFocusTimer() {
     clearInterval(timerInterval);
     timerInterval = null;
+    if (window.__EPSTUDY_TIMER_ACTIVE__) {
+      window.__EPSTUDY_TIMER_ACTIVE__ = false;
+      window.EPAnalytics && window.EPAnalytics.abandonFocusSession();
+    }
     clearTimerTask();
     setTimerFromMinutes(state.timerMinutes, true);
     const b = document.getElementById("startPauseBtn"); if (b) b.textContent = "Start Focus";
@@ -3261,6 +3315,15 @@
       const eth = document.getElementById("timerExpandedHint"); if (eth) eth.textContent = "Timer paused.";
     } else {
       if (timerRemainingSeconds <= 0) timerRemainingSeconds = timerDurationSeconds;
+      if (!window.__EPSTUDY_TIMER_ACTIVE__) {
+        window.__EPSTUDY_TIMER_ACTIVE__ = true;
+        const plannedMinutes = Math.max(1, Math.round(timerDurationSeconds / 60));
+        window.EPAnalytics && window.EPAnalytics.startFocusSession({
+          mode: [10, 25, 45, 60].includes(plannedMinutes) ? 'focus' : 'custom',
+          plannedMinutes,
+          linkedToTask: Boolean(state.selectedTaskId)
+        });
+      }
       timerInterval = window.setInterval(() => {
         timerRemainingSeconds--; updateTimerUi();
         if (timerRemainingSeconds <= 0) { timerRemainingSeconds = 0; updateTimerUi(); completeSession(); }
@@ -3287,6 +3350,8 @@
 
   function completeSession(overrideMins = null) {
     clearInterval(timerInterval); timerInterval = null;
+    window.__EPSTUDY_TIMER_ACTIVE__ = false;
+    window.EPAnalytics && window.EPAnalytics.completeFocusSession();
     state.sessionsCompleted++;
     state.focusMinutes += (overrideMins === null ? Math.max(1, Math.round(timerDurationSeconds / 60)) : Math.max(1, Number(overrideMins)));
     
@@ -3303,7 +3368,17 @@
       const sessionMinutes = Math.max(1, Math.round(timerDurationSeconds / 60));
       doneTask.remainingMinutes = Math.max(0, getTaskRemainingMinutes(doneTask) - sessionMinutes);
       finishedTask = doneTask.remainingMinutes === 0;
-      if (finishedTask) doneTask.completed = true;
+      if (finishedTask) {
+        doneTask.completed = true;
+        if (window.EPAnalytics) {
+          const createdMs = doneTask.createdAt ? new Date(doneTask.createdAt).getTime() : (/^\d{13}-/.test(String(doneTask.id || "")) ? Number(String(doneTask.id).split("-")[0]) : NaN);
+          window.EPAnalytics.track('task_completed', {
+            source: String(doneTask.source || "").toLowerCase() === "canvas" ? 'canvas_sync' : 'manual',
+            was_overdue: Boolean(doneTask.dueDate && Date.now() > new Date(doneTask.dueDate).getTime()),
+            age_bucket: window.EPAnalytics.bucketAgeHours(Number.isFinite(createdMs) ? Date.now() - createdMs : -1)
+          });
+        }
+      }
     }
     clearTimerTask();
 
@@ -3897,9 +3972,13 @@
       const res = await fetch(requestUrl, { headers: { Authorization: `Bearer ${token}` } });
       
       if (!res.ok) {
-        if (res.status === 401) throw new Error("Invalid Canvas Token");
-        if (res.status === 404) throw new Error("Invalid Domain");
-        throw new Error(`Server Error (${res.status})`);
+        const httpErr = res.status === 401
+          ? new Error("Invalid Canvas Token")
+          : res.status === 404
+            ? new Error("Invalid Domain")
+            : new Error(`Server Error (${res.status})`);
+        httpErr.status = res.status;
+        throw httpErr;
       }
 
       const json = await res.json();
@@ -3964,12 +4043,18 @@
     return { added, updated };
   }
   
-  async function syncCanvas() {
+  async function syncCanvas(triggerType = "manual") {
+    const trigger = typeof triggerType === "string" ? triggerType : "manual";
     const { domain, token, useProxy } = getCanvasConfig();
     const msg = document.getElementById("canvasMessage") || document.getElementById("canvasMessageTasks");
     
     if (!domain || !token) { if (msg) msg.textContent = "Domain and token required."; return; }
     if (msg) msg.textContent = "Syncing Canvas assignments & schedule via Private Worker...";
+
+    const syncStartMs = performance.now();
+    window.EPAnalytics && window.EPAnalytics.track('canvas_sync_attempted', {
+      trigger
+    });
 
     const cleanUrl = domain.startsWith("http") ? domain.replace(/\/$/, "") : `https://${domain.replace(/\/$/, "")}`;
 
@@ -4054,10 +4139,19 @@
       });
 
       const res = importCanvasAssignments(payload, canvasCoursesById);
+      window.EPAnalytics && window.EPAnalytics.track('canvas_sync_succeeded', {
+        trigger,
+        items_synced_bucket: window.EPAnalytics.bucketCount((res.added || 0) + (res.updated || 0)),
+        duration_ms_bucket: window.EPAnalytics.bucketDurationMs(performance.now() - syncStartMs)
+      });
       addNotification(`Canvas Synced: ${res.added} new, ${res.updated} updated.`, "info");
       if (msg) msg.textContent = `Canvas synced! +${res.added} new, ${res.updated} updated.`;
       navigate('tasks');
     } catch (err) {
+      window.EPAnalytics && window.EPAnalytics.track('canvas_sync_failed', {
+        trigger,
+        error_category: window.EPAnalytics.categorizeSyncError(err)
+      });
       console.warn("Canvas sync error:", err);
       addNotification(`Canvas sync failed: ${err.message}`, "error");
       if (msg) msg.textContent = `Error: ${err.message}. Check your Canvas token in settings.`;
@@ -4093,11 +4187,20 @@
 
       if (!res.ok) throw new Error("Submission failed. Ensure the assignment accepts Online Text Entry.");
       
+      const wasCompleted = Boolean(task.completed);
       task.completed = true;
+      if (!wasCompleted && window.EPAnalytics) {
+        const createdMs = task.createdAt ? new Date(task.createdAt).getTime() : (/^\d{13}-/.test(String(task.id || "")) ? Number(String(task.id).split("-")[0]) : NaN);
+        window.EPAnalytics.track('task_completed', {
+          source: String(task.source || "").toLowerCase() === "canvas" ? 'canvas_sync' : 'manual',
+          was_overdue: Boolean(task.dueDate && Date.now() > new Date(task.dueDate).getTime()),
+          age_bucket: window.EPAnalytics.bucketAgeHours(Number.isFinite(createdMs) ? Date.now() - createdMs : -1)
+        });
+      }
       saveState(); renderAll();
       addNotification("Successfully submitted to Canvas!", "info");
       document.getElementById("canvasSubmitModal")?.classList.remove("open");
-      await syncCanvas();
+      await syncCanvas("auto");
 
     } catch (err) {
       addNotification(err.message, "danger");
@@ -4112,9 +4215,15 @@
   }
 
   function checkAchievements() {
+    let newlyUnlocked = false;
     ACHIEVEMENTS.forEach(achievement => {
       if (achievement.test(state) && !state.unlockedAchievements.includes(achievement.id)) {
         state.unlockedAchievements.push(achievement.id);
+        newlyUnlocked = true;
+        window.EPAnalytics && window.EPAnalytics.track('achievement_unlocked', {
+          achievement_id: achievement.id,
+          total_unlocked: state.unlockedAchievements.length
+        });
         if (achievement.skinReward && !state.unlockedSkins.includes(achievement.skinReward)) {
           state.unlockedSkins.push(achievement.skinReward);
           addNotification(`Achievement Unlocked: ${achievement.title}! Skin "${achievement.skinReward}" is now available.`, "info", 4000);
@@ -4149,6 +4258,7 @@
         }
       }
     });
+    if (newlyUnlocked) saveState();
   }
 
   function setMembeanEnabled(enabled) {
@@ -4239,7 +4349,7 @@
     
     const clist = document.getElementById("courseList");
     if (clist) {
-      clist.className = "course-list-grid";
+      clist.className = "course-list-grid ph-no-capture";
       clist.innerHTML = state.courses.length ? state.courses.map(c => `<div class="course-row"><span><input type="color" value="${c.color}" data-id="${c.id}" class="course-color-swatch" style="border:none;background:none;width:20px;height:20px;padding:0;cursor:pointer;vertical-align:middle;margin-right:10px;" /><span style="font-weight:600">${escapeHtml(c.name)}</span> ${c.code?`<span class="mini-text">(${escapeHtml(c.code)})</span>`:""}</span><button class="icon-button" data-action="delete-course" data-id="${c.id}">✕</button></div>`).join("") : "<p class='empty'>No courses added.</p>";
     }
     
@@ -4361,7 +4471,14 @@
       if (!hasRealCourseForCourses({ courseId }, state.courses)) { addNotification("Pick a real course before adding this task.", "warning"); return; }
       const iso = safeIsoFromDateTime(d, time); 
       if (!iso) { addNotification("Invalid date.", "warning"); return; }
-      state.tasks.unshift({ id: `${Date.now()}-${Math.random().toString(16)}`, title: t, estimatedMinutes: m, dueDate: iso, source: "manual", courseId, completed: false });
+      const newTask = { id: `${Date.now()}-${Math.random().toString(16)}`, title: t, estimatedMinutes: m, dueDate: iso, source: "manual", courseId, completed: false };
+      state.tasks.unshift(newTask);
+      window.EPAnalytics && window.EPAnalytics.track('task_created', {
+        source: 'manual',
+        has_due_date: Boolean(d),
+        has_duration_estimate: Boolean(m),
+        priority_level: String(getTaskType(newTask) || 'normal')
+      });
       saveState();
       e.target.reset();
       document.getElementById("taskMinutes").value = "25";
@@ -4374,8 +4491,39 @@
       const btn = e.target.closest("button"); if (!btn) return;
       const act = btn.dataset.action, id = btn.dataset.id;
       if (act === "load-timer" || act === "select") { loadTaskInTimer(id); return; }
-      if (act === "delete") { state.tasks = state.tasks.filter(t => t.id !== id); state.smartDismissedTaskIds = state.smartDismissedTaskIds.filter(x => x !== id); if(state.selectedTaskId===id) state.selectedTaskId=null; saveState(); renderAll(); }
-      if (act === "toggle") { const t=state.tasks.find(x=>x.id===id); if(t) { t.completed=!t.completed; if(t.completed) { state.smartDismissedTaskIds = state.smartDismissedTaskIds.filter(x => x !== id); emitConfetti(28); } } saveState(); renderAll(); }
+      if (act === "delete") {
+        const deletedTask = state.tasks.find(t => t.id === id);
+        state.tasks = state.tasks.filter(t => t.id !== id);
+        state.smartDismissedTaskIds = state.smartDismissedTaskIds.filter(x => x !== id);
+        if (state.selectedTaskId === id) state.selectedTaskId = null;
+        if (deletedTask && window.EPAnalytics) {
+          window.EPAnalytics.track('task_deleted', {
+            source: String(deletedTask.source || "").toLowerCase() === "canvas" ? 'canvas_sync' : 'manual',
+            was_completed: Boolean(deletedTask.completed)
+          });
+        }
+        saveState(); renderAll();
+      }
+      if (act === "toggle") {
+        const t = state.tasks.find(x => x.id === id);
+        if (t) {
+          const wasCompleted = Boolean(t.completed);
+          t.completed = !t.completed;
+          if (t.completed) {
+            state.smartDismissedTaskIds = state.smartDismissedTaskIds.filter(x => x !== id);
+            emitConfetti(28);
+            if (!wasCompleted && window.EPAnalytics) {
+              const createdMs = t.createdAt ? new Date(t.createdAt).getTime() : (/^\d{13}-/.test(String(t.id || "")) ? Number(String(t.id).split("-")[0]) : NaN);
+              window.EPAnalytics.track('task_completed', {
+                source: String(t.source || "").toLowerCase() === "canvas" ? 'canvas_sync' : 'manual',
+                was_overdue: Boolean(t.dueDate && Date.now() > new Date(t.dueDate).getTime()),
+                age_bucket: window.EPAnalytics.bucketAgeHours(Number.isFinite(createdMs) ? Date.now() - createdMs : -1)
+              });
+            }
+          }
+        }
+        saveState(); renderAll();
+      }
       if (act === "comment") {
         const t = state.tasks.find(x => x.id === id);
         const comment = taskCommentText(t);
@@ -4491,9 +4639,14 @@
     document.getElementById("timerTaskSelect")?.addEventListener("change", e => loadTaskInTimer(e.target.value));
     document.getElementById("timerExpandedTaskSelect")?.addEventListener("change", e => loadTaskInTimer(e.target.value));
     document.querySelectorAll("#useSmartTaskBtn, #useSmartTaskDashboardBtn").forEach(button => button.addEventListener("click", () => {
+      const smartCount = getSmartTaskChoices(new Date(), 5).tasks.length;
       const s = pickSmartTask();
       if (s.task) loadTaskInTimer(s.task.id);
       state.smartUsedCount = (Number(state.smartUsedCount) || 0) + 1;
+      window.EPAnalytics && window.EPAnalytics.track('smart_study_interacted', {
+        action: 'start_focus_from_rec',
+        rec_count_bucket: window.EPAnalytics.bucketCount(smartCount)
+      });
       saveState();
       renderAll();
     }));
@@ -4510,11 +4663,19 @@
       const dateKey = scheduleInfoDateKey();
       delete state.epsSchedules[dateKey];
       delete state.lunchItems[dateKey];
+      window.EPAnalytics && window.EPAnalytics.track('schedule_feature_used', {
+        feature: 'lunch_menu',
+        interaction: 'view'
+      });
       saveState();
       renderEpsDayInfo();
     });
     document.getElementById("scheduleOverrideBtn")?.addEventListener("click", () => {
       state.scheduleOverrideActive = !state.scheduleOverrideActive;
+      window.EPAnalytics && window.EPAnalytics.track('schedule_feature_used', {
+        feature: 'daily_schedule',
+        interaction: 'block_clicked'
+      });
       saveState();
       renderAll();
     });
@@ -4525,34 +4686,57 @@
     // Clear Done button removed by user request; functionality disabled.
 
     document.querySelectorAll("#smartTaskMeta, #smartTaskMetaDashboard").forEach(smartMeta => smartMeta.addEventListener("click", (e) => {
+      const smartRecCount = smartMeta.querySelectorAll(".smart-item").length;
       const toggleBtn = e.target.closest("[data-smart-toggle]");
       if (toggleBtn) {
         const item = toggleBtn.closest('.smart-item');
         if (!item) return;
         const expanded = item.classList.toggle('expanded');
         toggleBtn.setAttribute('aria-expanded', String(expanded));
+        window.EPAnalytics && window.EPAnalytics.track('smart_study_interacted', {
+          action: 'recommendation_clicked',
+          rec_count_bucket: window.EPAnalytics.bucketCount(smartRecCount)
+        });
         return;
       }
       if (e.target.closest("[data-smart-clear-dismissed]")) {
         state.smartDismissedTaskIds = [];
+        window.EPAnalytics && window.EPAnalytics.track('smart_study_interacted', {
+          action: 'plan_generated',
+          rec_count_bucket: window.EPAnalytics.bucketCount(getSmartTaskChoices(new Date(), 5).tasks.length)
+        });
         saveState(); renderAll();
         return;
       }
       const info = e.target.closest("[data-smart-info]");
       if (info) {
+        window.EPAnalytics && window.EPAnalytics.track('smart_study_interacted', {
+          action: 'recommendation_clicked',
+          rec_count_bucket: window.EPAnalytics.bucketCount(smartRecCount)
+        });
         openTaskInfo(state.tasks.find(t => t.id === info.dataset.smartInfo));
         return;
       }
       const dismiss = e.target.closest("[data-smart-dismiss]");
       if (dismiss) {
         const id = dismiss.dataset.smartDismiss;
-        if (!state.smartDismissedTaskIds.includes(id)) state.smartDismissedTaskIds.push(id);
+        if (!state.smartDismissedTaskIds.includes(id)) {
+          state.smartDismissedTaskIds.push(id);
+          window.EPAnalytics && window.EPAnalytics.track('smart_study_interacted', {
+            action: 'recommendation_clicked',
+            rec_count_bucket: window.EPAnalytics.bucketCount(smartRecCount)
+          });
+        }
         if (state.selectedTaskId === id) state.selectedTaskId = null;
         saveState(); renderAll();
         return;
       }
       const btn = e.target.closest("[data-smart-select]");
       if (!btn) return;
+      window.EPAnalytics && window.EPAnalytics.track('smart_study_interacted', {
+        action: 'start_focus_from_rec',
+        rec_count_bucket: window.EPAnalytics.bucketCount(smartRecCount)
+      });
       loadTaskInTimer(btn.dataset.smartSelect);
       btn.style.display = "none";
     }));
@@ -4660,11 +4844,15 @@
           state.calendarDay = now.getDate();
         }
         state.calendarView = nextView;
+        window.EPAnalytics && window.EPAnalytics.track('schedule_feature_used', {
+          feature: 'full_calendar',
+          interaction: 'view'
+        });
         saveState(); renderAll();
       });
     });
     
-    document.getElementById("canvasSyncBtn")?.addEventListener("click", syncCanvas);
+    document.getElementById("canvasSyncBtn")?.addEventListener("click", () => syncCanvas("manual"));
 
     // TeamSnap sync button removed
 
@@ -4816,7 +5004,14 @@
     // TeamSnap enable control removed
 
     document.getElementById("schoolDivisionSelect")?.addEventListener("change", e => {
-      state.schoolDivision = e.target.value === "ms" ? "ms" : "us";
+      const nextDivision = e.target.value === "ms" ? "ms" : "us";
+      if (state.schoolDivision !== nextDivision) {
+        state.schoolDivision = nextDivision;
+        window.EPAnalytics && window.EPAnalytics.track('onboarding_setting_changed', {
+          setting_name: 'school_division',
+          value: nextDivision === "ms" ? 'middle_school' : 'upper_school'
+        });
+      }
       saveState(); renderAll();
     });
 
@@ -4827,7 +5022,15 @@
           addNotification("This skin is locked. Unlock it by completing achievements.", "warning", 3000);
           return;
         }
+        const prevSkinId = state.selectedSkin || "default";
         state.selectedSkin = skinId;
+        if (skinId !== prevSkinId && window.EPAnalytics) {
+          window.EPAnalytics.track('skin_equipped', {
+            skin_id: skinId,
+            previous_skin_id: prevSkinId,
+            unlocked_count: Array.isArray(state.unlockedSkins) ? state.unlockedSkins.length : 0
+          });
+        }
         saveState(); renderAll();
       });
     });
@@ -4869,25 +5072,53 @@
     document.querySelectorAll("[data-guide-division]").forEach(input => {
       input.addEventListener("change", e => {
         if (!e.target.checked) return;
-        state.schoolDivision = e.target.value === "ms" ? "ms" : "us";
+        const nextDivision = e.target.value === "ms" ? "ms" : "us";
+        if (state.schoolDivision !== nextDivision) {
+          state.schoolDivision = nextDivision;
+          window.EPAnalytics && window.EPAnalytics.track('onboarding_setting_changed', {
+            setting_name: 'school_division',
+            value: nextDivision === "ms" ? 'middle_school' : 'upper_school'
+          });
+        }
         saveState(); renderAll();
       });
     });
     document.querySelectorAll("[data-guide-other]").forEach(input => {
       input.addEventListener("change", e => {
         if (!e.target.checked) return;
-        state.otherTabEnabled = e.target.value === "show";
+        const nextOther = e.target.value === "show";
+        if (state.otherTabEnabled !== nextOther) {
+          state.otherTabEnabled = nextOther;
+          window.EPAnalytics && window.EPAnalytics.track('onboarding_setting_changed', {
+            setting_name: 'show_other_tab',
+            value: nextOther
+          });
+        }
         saveState(); renderAll();
         if (!state.otherTabEnabled && state.currentPage === "other") navigate("tasks");
       });
     });
     document.getElementById("otherTabEnabled")?.addEventListener("change", e => {
-      state.otherTabEnabled = Boolean(e.target.checked);
+      const nextOther = Boolean(e.target.checked);
+      if (state.otherTabEnabled !== nextOther) {
+        state.otherTabEnabled = nextOther;
+        window.EPAnalytics && window.EPAnalytics.track('onboarding_setting_changed', {
+          setting_name: 'show_other_tab',
+          value: nextOther
+        });
+      }
       saveState(); renderAll();
       if (!state.otherTabEnabled && state.currentPage === "other") navigate("tasks");
     });
     document.getElementById("otherTabEnabledSettings")?.addEventListener("change", e => {
-      state.otherTabEnabled = Boolean(e.target.checked);
+      const nextOther = Boolean(e.target.checked);
+      if (state.otherTabEnabled !== nextOther) {
+        state.otherTabEnabled = nextOther;
+        window.EPAnalytics && window.EPAnalytics.track('onboarding_setting_changed', {
+          setting_name: 'show_other_tab',
+          value: nextOther
+        });
+      }
       saveState(); renderAll();
       if (!state.otherTabEnabled && state.currentPage === "other") navigate("tasks");
     });

@@ -68,6 +68,12 @@
     const button = document.getElementById("toggleAllAssignmentsBtn");
     if (!section || !button) return;
     section.hidden = !section.hidden;
+    if (!section.hidden && window.EPAnalytics) {
+      window.EPAnalytics.track("schedule_feature_used", {
+        feature: "full_calendar",
+        interaction: "view"
+      });
+    }
     button.textContent = section.hidden ? "Show All Upcoming Assignments" : "Hide All Upcoming Assignments";
     updateAllAssignmentsDisplay();
   }

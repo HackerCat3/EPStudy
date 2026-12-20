@@ -33,6 +33,10 @@ function saveState() {
   } catch (error) {
     console.error("Failed to save state.", error);
   }
+
+  if (window.EPSTUDY_APP_STATE && typeof window.EPSTUDY_APP_STATE.syncAnalyticsContext === "function") {
+    window.EPSTUDY_APP_STATE.syncAnalyticsContext(state);
+  }
 }
 
   function showPrompt(message, defaultVal, callback) {
@@ -57,6 +61,17 @@ function saveState() {
     const destination = normalizedPage === "dashboard" ? "tasks" : (normalizedPage === "other" && state.otherTabEnabled === false ? "tasks" : normalizedPage);
 
     state.currentPage = destination;
+    const prevAnalyticsTab = window.EPAnalytics && typeof window.EPAnalytics.__debug === "function"
+      ? window.EPAnalytics.__debug().activeTab
+      : null;
+    window.EPAnalytics && window.EPAnalytics.trackTabView(destination);
+    if (window.EPAnalytics && prevAnalyticsTab !== destination) {
+      if (destination === "schedule") {
+        window.EPAnalytics.track("schedule_feature_used", { feature: "daily_schedule", interaction: "view" });
+      } else if (destination === "calendar") {
+        window.EPAnalytics.track("schedule_feature_used", { feature: "full_calendar", interaction: "view" });
+      }
+    }
     if (destination === "calendar" && typeof window.cleanupCalendarOverlaps === "function") {
       window.cleanupCalendarOverlaps(true);
     }
